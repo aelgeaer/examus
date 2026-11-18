@@ -135,7 +135,7 @@ export function emosiReport2(s, res) {
     <dl class="gloss">
       <dt>Skor dan tingkat</dt><dd>Jumlah nilai semua butir. Pita standar PHQ-9 (Kroenke dkk., 2001), juga untuk PHQ-8. Skor 10 ke atas = skrining positif, perlu evaluasi lanjut; pada remaja 13-17 tahun titik potong 11 paling seimbang (Richardson dkk., 2010).</dd>
       <dt>Nomor 9</dt><dd>Pikiran lebih baik mati atau menyakiti diri. Jawaban apa pun selain "tidak pernah" ditindaklanjuti hari itu juga, berapa pun skornya.</dd>
-      <dt>Hari ini / minggu ini / pantau</dt><dd>Hari ini: nomor 9 atau skor 20 ke atas. Minggu ini: skor 15-19, atau 10 ke atas dengan keseharian sangat terganggu. Pantau: skor 10-14, skor 5-9 dengan keseharian sangat terganggu, atau pola gejala mayor. Pengaruh keseharian pada prioritas adalah kebijakan Examus.</dd>
+      <dt>Hari ini / minggu ini / pantau</dt><dd>Hari ini: nomor 9 atau skor 20 ke atas. Minggu ini: skor 15-19, atau 10 ke atas dengan keseharian sangat terganggu. Pantau: skor 10-14, skor 5-9 dengan keseharian sangat terganggu, atau pola gejala mayor. Pengaruh keseharian pada prioritas adalah kebijakan KenaliSiswa.</dd>
       <dt>Pola gejala mayor</dt><dd>Algoritma PHQ-9: lima gejala atau lebih muncul lebih dari seminggu, termasuk nomor 1 atau 2. Hanya petunjuk untuk wawancara klinis, bukan diagnosis.</dd>
       <dt>Keseharian</dt><dd>Seberapa sulit gejala itu membuat murid belajar, mengurus urusan di rumah, atau bergaul.</dd>
       <dt>Perubahan bermakna</dt><dd>Bila skrining diulang, perubahan 5 poin atau lebih dianggap bermakna secara klinis (Löwe dkk., 2004).</dd>
@@ -193,7 +193,7 @@ export function kepribadianReport2(s, res) {
     <h2 class="sec-h">Keterangan istilah</h2>
     <dl class="gloss">
       <dt>Empat pasangan</dt><dd>E/I sumber energi (bersama orang atau waktu sendiri), S/N cara menangkap informasi (fakta nyata atau ide dan kemungkinan), T/F cara mengambil keputusan (logika atau nilai dan perasaan), J/P cara menata kegiatan (terencana atau fleksibel).</dd>
-      <dt>Tipis, sedang, jelas</dt><dd>Kejelasan preferensi dari jumlah pilihan terbanyak (6-7, 8-9, 10-11 dari 11). Patokan Examus, bukan norma baku.</dd>
+      <dt>Tipis, sedang, jelas</dt><dd>Kejelasan preferensi dari jumlah pilihan terbanyak (6-7, 8-9, 10-11 dari 11). Patokan KenaliSiswa, bukan norma baku.</dd>
       <dt>Kelompok preferensi</dt><dd>ST praktis dan logis, SF praktis dan peduli, NF imajinatif dan peduli, NT imajinatif dan logis.</dd>
     </dl>
 
@@ -202,7 +202,7 @@ export function kepribadianReport2(s, res) {
       "Adakan bimbingan klasikal tentang perbedaan preferensi: tiap murid mengenali kekuatannya dan menghargai cara teman yang berbeda.",
       "Variasikan cara mengajar (diskusi dan kerja mandiri, contoh nyata dan gambaran besar), bukan mengelompokkan murid menurut tipe.",
     ])}
-    ${caveat("Tipe kepribadian menggambarkan preferensi (apa yang terasa paling nyaman), bukan kemampuan, kecerdasan, atau bakat, dan bukan diagnosis. Tidak ada tipe yang lebih baik dari tipe lain. Banyak orang hasilnya berubah saat mengisi ulang, terutama pada huruf yang tipis, dan remaja masih berkembang. Jangan memakai hasil ini untuk memberi label, memilih ketua atau jurusan, atau membatasi apa yang boleh dicoba murid. Angket ini disusun Examus berdasarkan teori tipe Jung dan belum dinormakan pada murid Indonesia; ini bukan MBTI®, merek dagang The Myers-Briggs Company. Hasil per murid boleh dibagikan kepada murid dan orang tuanya.")}
+    ${caveat("Tipe kepribadian menggambarkan preferensi (apa yang terasa paling nyaman), bukan kemampuan, kecerdasan, atau bakat, dan bukan diagnosis. Tidak ada tipe yang lebih baik dari tipe lain. Banyak orang hasilnya berubah saat mengisi ulang, terutama pada huruf yang tipis, dan remaja masih berkembang. Jangan memakai hasil ini untuk memberi label, memilih ketua atau jurusan, atau membatasi apa yang boleh dicoba murid. Angket ini disusun KenaliSiswa berdasarkan teori tipe Jung dan belum dinormakan pada murid Indonesia; ini bukan MBTI®, merek dagang The Myers-Briggs Company. Hasil per murid boleh dibagikan kepada murid dan orang tuanya.")}
     ${linkBtn(`#/mulai/minat-karier${kelas(s)}`, "Kenali minat karier kelas ini dengan Minat Karier")}`;
   return { body, csv: () => [["No", "Nama", "L/P", "Tipe", "E/I", "S/N", "T/F", "J/P", "Catatan"], ...rows.map((r) => (r.filled ? [r.no, r.name, r.g, r.p.type, ...r.p.axes.map(axisTxt), straight(r) ? "jawaban sama" : r.p.flexible ? "belum jelas" : ""] : [r.no, r.name, r.g, "Belum mengisi"]))] };
 }
@@ -256,8 +256,8 @@ export function akpdReport2(s, res) {
 
     <h2 class="sec-h">Keterangan istilah</h2>
     <dl class="gloss">
-      <dt>Skor bidang (1-4)</dt><dd>Rata-rata jawaban murid pada satu bidang: tidak butuh bantuan 1, sedikit 2, butuh 3, sangat butuh 4. Batas rendah, sedang, tinggi, dan sangat tinggi membagi rentang itu sama rata (patokan Examus).</dd>
-      <dt>Persen kebutuhan per butir</dt><dd>Murid yang menjawab "butuh bantuan" atau "sangat butuh bantuan" dibagi murid yang sudah mengisi. 50% ke atas = topik bimbingan klasikal, 25-49% = bimbingan kelompok, di bawahnya = layanan individual bila perlu (patokan Examus).</dd>
+      <dt>Skor bidang (1-4)</dt><dd>Rata-rata jawaban murid pada satu bidang: tidak butuh bantuan 1, sedikit 2, butuh 3, sangat butuh 4. Batas rendah, sedang, tinggi, dan sangat tinggi membagi rentang itu sama rata (patokan KenaliSiswa).</dd>
+      <dt>Persen kebutuhan per butir</dt><dd>Murid yang menjawab "butuh bantuan" atau "sangat butuh bantuan" dibagi murid yang sudah mengisi. 50% ke atas = topik bimbingan klasikal, 25-49% = bimbingan kelompok, di bawahnya = layanan individual bila perlu (patokan KenaliSiswa).</dd>
       <dt>Bidang tertinggi murid</dt><dd>Bidang dengan rata-rata tertinggi bagi tiap murid, dipakai untuk menyusun kelompok.</dd>
       <dt>Butir yang perlu ditanyakan</dt><dd>Butir tentang perundungan (dijawab butuh bantuan atau lebih) dan tentang kecemasan, emosi, kesehatan, atau tekanan teman (dijawab sangat butuh bantuan). Tanyakan secara pribadi.</dd>
     </dl>
@@ -268,7 +268,7 @@ export function akpdReport2(s, res) {
       "Lengkapi hasil ini dengan observasi, wawancara, catatan wali kelas, dan data lain sebelum menetapkan layanan.",
       "Ulangi AKPD di awal semester berikutnya untuk melihat apakah kebutuhannya bergeser.",
     ])}
-    ${caveat("Hasil AKPD adalah kebutuhan yang dirasakan dan dilaporkan murid sendiri, bukan diagnosis, bukan ukuran kemampuan, dan bukan penilaian sikap. Gunakan bersama observasi, wawancara, dan informasi lain yang relevan. Jangan memberi label, membandingkan murid di depan kelas, atau membagikan jawaban perorangan kepada teman, orang tua, atau guru lain tanpa izin murid. Butir ditulis untuk Examus dan dapat diadaptasi; ini bukan instrumen baku, jadi skornya dibaca untuk merencanakan layanan, bukan untuk menilai murid.")}
+    ${caveat("Hasil AKPD adalah kebutuhan yang dirasakan dan dilaporkan murid sendiri, bukan diagnosis, bukan ukuran kemampuan, dan bukan penilaian sikap. Gunakan bersama observasi, wawancara, dan informasi lain yang relevan. Jangan memberi label, membandingkan murid di depan kelas, atau membagikan jawaban perorangan kepada teman, orang tua, atau guru lain tanpa izin murid. Butir ditulis untuk KenaliSiswa dan dapat diadaptasi; ini bukan instrumen baku, jadi skornya dibaca untuk merencanakan layanan, bukan untuk menilai murid.")}
     ${linkBtn(`#/mulai/minat-karier${kelas(s)}`, "Kenali minat karier kelas ini dengan Minat Karier")}`;
   return { body, csv: () => [["No", "Kebutuhan", "Bidang", "Murid", "Persen", "Layanan"], ...need.map((x) => [x.i + 1, x.text, AKPD_BIDANG[x.k], x.n, x.p, cat(x.p)]), [], ["No", "Nama", "L/P", ...K.map((k) => AKPD_BIDANG[k] + " (1-4)"), "Sangat butuh", "Butir ditanyakan"], ...rows.map((r) => (r.filled ? [r.no, r.name, r.g, ...K.map((k) => dec(r.p.avg[k])), r.p.very, r.p.flags.join("; ")] : [r.no, r.name, r.g, "Belum mengisi"]))] };
 }

@@ -1,6 +1,6 @@
 // Butir AKPD per jenjang untuk sesi baru (cfg.ver >= 2). Tiap baris = satu putaran empat bidang:
 // pribadi, sosial, belajar, karier. 15 putaran = 60 butir. Varian SMP ada di instruments.js (AKPD_RAW).
-// Semua kalimat ditulis untuk Examus dan belum divalidasi. Untuk kelas rendah SD (I-III), bacakan soal dan dampingi murid.
+// Semua kalimat ditulis untuk KenaliSiswa dan belum divalidasi. Untuk kelas rendah SD (I-III), bacakan soal dan dampingi murid.
 export const AKPD_AREAS = ["pribadi", "sosial", "belajar", "karier"];
 const flat = (rows) => rows.flat();
 

@@ -1,8 +1,8 @@
-# Examus by prepod
+# KenaliSiswa by AL-YA'LU
 
 Platform asesmen psikologi untuk sekolah. Guru BK dan psikolog sekolah membuat sesi, membagikan link ke murid, murid mengisi dari HP tanpa akun, dan laporan tersusun otomatis.
 
-Asesmen yang sudah berjalan: gaya belajar, sosiometri (dengan sosiogram interaktif dan angket buatan guru), minat karier (RIASEC), kekuatan & kesulitan, suasana hati (PHQ-9), tipe kepribadian, AKPD (SMP dan SMA), dan deteksi perundungan. Semua butir ditulis untuk Examus kecuali PHQ-9 (bebas dipakai), dan belum ada yang divalidasi secara psikometrik untuk versi ini.
+Asesmen yang sudah berjalan: gaya belajar, sosiometri (dengan sosiogram interaktif dan angket buatan guru), minat karier (RIASEC), kekuatan & kesulitan, suasana hati (PHQ-9), tipe kepribadian, AKPD (SMP dan SMA), dan deteksi perundungan. Semua butir ditulis untuk KenaliSiswa kecuali PHQ-9 (bebas dipakai), dan belum ada yang divalidasi secara psikometrik untuk versi ini.
 
 ## Cara kerja akun
 
@@ -82,4 +82,4 @@ Kunci `anon public` aman diletakkan di kode publik. Yang menjaga data adalah Row
 ## Sebelum dipakai dengan murid sungguhan
 
 - Baca dan sesuaikan halaman Syarat penggunaan dan Kebijakan privasi dengan aturan sekolah.
-- Butir angket ditulis khusus untuk Examus dan belum divalidasi secara psikometrik. Mintalah psikolog meninjaunya sebelum hasilnya dipakai untuk keputusan penting.
+- Butir angket ditulis khusus untuk KenaliSiswa dan belum divalidasi secara psikometrik. Mintalah psikolog meninjaunya sebelum hasilnya dipakai untuk keputusan penting.

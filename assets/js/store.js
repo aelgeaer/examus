@@ -1,4 +1,4 @@
-// Lapisan data Examus: Supabase (database + login). Skema ada di supabase/schema.sql.
+// Lapisan data KenaliSiswa: Supabase (database + login). Skema ada di supabase/schema.sql.
 // Login memakai nama akun + kata sandi. Di balik layar nama akun dijadikan email
 // "<nama akun>@<USERNAME_DOMAIN>" karena Supabase Auth mensyaratkan email.
 import { CONFIG } from "./config.js";

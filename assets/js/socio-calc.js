@@ -5,7 +5,7 @@
 //   Kategori     = skor baku z = (S - rata-rata) / simpangan baku, dihitung di dalam kelas:
 //                  z >= 1 sangat diterima, 0,5-1 diterima, -0,5-0,5 sedang, <= -0,5 kurang diterima; D = 0 belum dipilih.
 //   Gabungan     = D dan S dijumlahkan dari semua pertanyaan positif, lalu z dihitung ulang.
-// Batas kategori adalah patokan Examus; literatur BK tidak punya tabel baku.
+// Batas kategori adalah patokan KenaliSiswa; literatur BK tidak punya tabel baku.
 import { analyze } from "./sociogram.js";
 import { SOCIO_REASONS, OTHER_REASON, areaOf } from "./socio-data.js";
 import { firstName } from "./util.js";

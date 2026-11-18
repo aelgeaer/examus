@@ -47,7 +47,7 @@ function match(path) {
 const app = document.getElementById("app");
 let token = 0;
 
-const setupNotice = () => `<main class="page"><div class="narrow"><h1 class="page-title">Examus belum dihubungkan ke database</h1>
+const setupNotice = () => `<main class="page"><div class="narrow"><h1 class="page-title">KenaliSiswa belum dihubungkan ke database</h1>
   <p class="page-sub">Isi <b>SUPABASE_URL</b> dan <b>SUPABASE_ANON_KEY</b> di <code>assets/js/config.js</code>, lalu deploy ulang. Langkah lengkapnya ada di README.</p></div></main>`;
 
 async function render() {
@@ -61,7 +61,7 @@ async function render() {
     if (page === student) {
       const view = await page({ params, query: new URLSearchParams(qs) });
       if (mine !== token) return;
-      app.innerHTML = view.html; document.title = view.title ? `${view.title} | Examus` : "Examus"; scrollTo(0, 0);
+      app.innerHTML = view.html; document.title = view.title ? `${view.title} | KenaliSiswa` : "KenaliSiswa"; scrollTo(0, 0);
       view.mount && view.mount(app, {}); return;
     }
     const user = await store.me();
@@ -76,7 +76,7 @@ async function render() {
     const view = await page(ctx);
     if (mine !== token) return;
     app.innerHTML = view.html;
-    document.title = view.title ? `${view.title} | Examus` : "Examus by prepod: asesmen psikologi untuk sekolah";
+    document.title = view.title ? `${view.title} | KenaliSiswa` : "KenaliSiswa by AL-YA'LU: asesmen psikologi untuk sekolah";
     scrollTo(0, 0);
     view.mount && view.mount(app, ctx);
   } catch (ex) {

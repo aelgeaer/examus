@@ -129,7 +129,7 @@ export async function report({ user, params }) {
       const safe = (fn) => async (e) => { const b = e?.currentTarget; if (b) b.disabled = true; try { await fn(); } catch (ex) { console.error(ex); toast("Laporan belum bisa dibuat: " + ex.message); } if (b) b.disabled = false; };
       $("#rp-docx", root)?.addEventListener("click", safe(async () => { const m = await doc(); saveBlob(m.file + ".docx", await docxBlob(m)); }));
       $("#rp-pdf", root)?.addEventListener("click", safe(async () => printDoc(await doc())));
-      $("#rp-csv", root).addEventListener("click", () => download(`examus-${a.id}-${s.className}.csv`.replace(/\s+/g, "-").toLowerCase(), toCSV(r.csv()), "text/csv"));
+      $("#rp-csv", root).addEventListener("click", () => download(`kenalisiswa-${a.id}-${s.className}.csv`.replace(/\s+/g, "-").toLowerCase(), toCSV(r.csv()), "text/csv"));
     },
   };
 }

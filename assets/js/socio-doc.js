@@ -45,7 +45,7 @@ export function socioDoc(st, user) {
     { t: "p", text: "Zᵢ = (Sᵢ − S̄) / σS", bold: true },
     { t: "p", text: "Keterangan: S̄ = rata-rata skor di kelas; σS = simpangan baku skor di kelas.", note: true },
     { t: "table", head: ["Kategori", "Batas"], rows: [["Sangat diterima", "Z ≥ 1"], ["Diterima", "0,5 ≤ Z < 1"], ["Sedang", "−0,5 < Z < 0,5"], ["Kurang diterima", "Z ≤ −0,5"], ["Belum dipilih", "Dipilih = 0, berapa pun Z-nya"]] },
-    { t: "p", text: "Pada hasil gabungan, Dipilih dan Skor dijumlahkan dari semua pertanyaan positif sebelum dihitung z-nya. Batas kategori adalah patokan Examus; literatur BK tidak punya tabel baku." },
+    { t: "p", text: "Pada hasil gabungan, Dipilih dan Skor dijumlahkan dari semua pertanyaan positif sebelum dihitung z-nya. Batas kategori adalah patokan KenaliSiswa; literatur BK tidak punya tabel baku." },
     ...(hasNeg ? [{ t: "p", text: "Pertanyaan penolakan (\"paling tidak ingin ...\") dihitung dengan cara yang sama, tetapi kolomnya menjadi Ditolak. Kategorinya: banyak ditolak (indeks 0,25 atau lebih, atau paling banyak ditolak), ditolak beberapa teman, atau tidak ditolak. Pertanyaan ini tidak ikut dalam hasil gabungan." }] : []),
     { t: "sub", text: "Pola hubungan" },
     { t: "p", text: "Selain angka per siswa, sosiogram memperlihatkan hubungan antarsiswa. Setiap pertanyaan menyebut pola berikut bila ada:" },

@@ -1,6 +1,6 @@
 // Isi asesmen berbasis skala: butir, pilihan jawaban, pengantar untuk murid, dan hasil yang dilihat murid.
 // Jawaban disimpan sebagai answers[i] = nilai pilihan untuk butir ke-i, ditambah kunci khusus (misalnya "impact").
-// Semua butir ditulis untuk Examus, kecuali Suasana Hati yang memakai isi PHQ-9 (bebas dipakai tanpa izin)
+// Semua butir ditulis untuk KenaliSiswa, kecuali Suasana Hati yang memakai isi PHQ-9 (bebas dipakai tanpa izin)
 // dalam bahasa remaja. Tidak ada yang sudah divalidasi secara psikometrik untuk versi bahasa Indonesia ini.
 import { esc } from "./util.js";
 import { RIASEC, MINAT_ITEMS, GAYA_ITEMS, VAK } from "./data.js";
@@ -29,7 +29,7 @@ export const RIASEC_LABEL = { R: "Realistik", I: "Investigatif", A: "Artistik", 
 // Penilaian ala Holland: skor mentah tiap tipe = jumlah nilai kegiatan tipe itu (8 kegiatan x 0-4 = 0-32).
 // Kode = tiga tipe dengan skor tertinggi, selalu dilaporkan seperti praktik Holland baku. Bila profil datar
 // (selisih tertinggi-terendah kurang dari 25% rentang) atau rendah (skor tertinggi di bawah 50% rentang),
-// kode ditandai "sementara" dan perlu dikonfirmasi lewat wawancara; batas 25% dan 50% adalah patokan Examus,
+// kode ditandai "sementara" dan perlu dikonfirmasi lewat wawancara; batas 25% dan 50% adalah patokan KenaliSiswa,
 // bukan norma baku. Jawaban yang semuanya sama tidak diberi kode. Selisih 12,5% rentang (4 poin) atau
 // kurang di antara dua tipe masih dalam batas kesalahan ukur, jadi urutannya dianggap setara. Sesi lama memakai skala 0-2.
 export function minatProfile(answers, cfg = {}) {
@@ -119,7 +119,7 @@ export const phqItems = (cfg) => (cfg.variant === "phq8" ? PHQ_ITEMS.slice(0, 8)
 //    dihitung bila ada sama sekali) dan salah satunya nomor 1 atau 2; pola lain bila 2-4 gejala termasuk nomor 1 atau 2.
 //    Ini hanya indikasi, bukan diagnosis;
 //  - dampak ("agak sulit" atau lebih berat) memperkuat dugaan. Pengaruh dampak pada prioritas di sini adalah
-//    kebijakan Examus (naik satu tingkat bila "sangat sulit" atau lebih), bukan bagian baku PHQ-9.
+//    kebijakan KenaliSiswa (naik satu tingkat bila "sangat sulit" atau lebih), bukan bagian baku PHQ-9.
 export function phqProfile(a, cfg) {
   const n = phqItems(cfg).length, v = (i) => Number(a?.[i]) || 0;
   let total = 0; for (let i = 0; i < n; i++) total += v(i);
@@ -206,7 +206,7 @@ export const TK_ITEMS = TK_RAW.map((it, i) => {
 });
 // Tiap pasangan dinilai dari 11 butir. Kekuatan preferensi mengikuti jumlah pilihan terbanyak:
 // 6-7 dari 11 = tipis, 8-9 = sedang, 10-11 = jelas. Ganjil, jadi tidak pernah seri. Bila tiga pasangan atau lebih
-// "tipis", hasil dibaca sebagai "luwes": huruf tipe tetap dihitung tetapi kurang bermakna. Ini patokan Examus, bukan norma baku.
+// "tipis", hasil dibaca sebagai "luwes": huruf tipe tetap dihitung tetapi kurang bermakna. Ini patokan KenaliSiswa, bukan norma baku.
 export const TK_AXIS = {
   EI: { title: "Sumber energi", L: "Bersama orang", R: "Waktu sendiri" },
   SN: { title: "Cara menangkap informasi", L: "Fakta nyata", R: "Ide dan kemungkinan" },

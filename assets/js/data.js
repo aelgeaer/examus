@@ -1,4 +1,4 @@
-// Isi Examus: daftar asesmen, butir angket, kelas contoh, dan artikel blog.
+// Isi KenaliSiswa: daftar asesmen, butir angket, kelas contoh, dan artikel blog.
 import { SOCIO_REASONS, areaOf } from "./socio-data.js";
 
 const I = (inner) => `<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#e6f2fd"/>${inner}</svg>`;
@@ -36,7 +36,7 @@ export const ASSESSMENTS = [
       A("Yang dilihat murid", "Kode minatnya (misalnya SAE), contoh mapel pilihan, jurusan, dan pekerjaan."),
       A("Yang Anda dapat", "Profil minat kelas, murid yang perlu diajak bicara, murid per minat, dan skor tiap murid."),
       A("Dasarnya", "Teori minat karier Holland (RIASEC). Untuk SMP dan SMA/SMK, terutama menjelang memilih mapel atau jurusan.")] },
-  { id: "kekuatan", grade: { level: "warn", text: "Disarankan untuk usia 11 tahun ke atas (kelas VI SD ke atas), sesuai rentang usia SDQ laporan diri (11-17). Untuk anak yang lebih kecil, SDQ biasanya diisi guru atau orang tua; versi itu belum tersedia di Examus." }, name: "Kekuatan & Kesulitan", ready: true, tone: "", who: "Guru BK dan wali kelas", settings: "consent",
+  { id: "kekuatan", grade: { level: "warn", text: "Disarankan untuk usia 11 tahun ke atas (kelas VI SD ke atas), sesuai rentang usia SDQ laporan diri (11-17). Untuk anak yang lebih kecil, SDQ biasanya diisi guru atau orang tua; versi itu belum tersedia di KenaliSiswa." }, name: "Kekuatan & Kesulitan", ready: true, tone: "", who: "Guru BK dan wali kelas", settings: "consent",
     short: "Skrining emosi, perilaku, fokus, pertemanan, dan kepedulian tiap murid, untuk layanan BK.",
     long: "Skrining emosi, perilaku, fokus, pertemanan, dan kepedulian tiap murid, untuk menentukan siapa yang perlu didampingi lebih dulu.",
     consentText: "Tujuan asesmen ini sudah disampaikan, dan hasilnya ditindaklanjuti guru BK atau wali kelas secara rahasia.",
@@ -63,7 +63,7 @@ export const ASSESSMENTS = [
       A("Contoh situasi", "Sesudah hari yang melelahkan, aku paling cepat pulih dengan…", { ex: ["mengobrol atau bermain bersama teman", "menyendiri dan melakukan hal yang kusuka"] }),
       A("Yang dilihat murid", "Empat hurufnya (misalnya INFP), kekuatannya, dan cara belajar yang mungkin cocok."),
       A("Yang Anda dapat", "Tabel 16 tipe kelas, sebaran tiap pasangan, murid per kelompok, saran mengajar, dan tipe tiap murid."),
-      A("Dasarnya", "Teori tipe psikologis Jung (E/I, S/N, T/F, J/P), dengan butir yang ditulis untuk Examus; bukan MBTI®.")] },
+      A("Dasarnya", "Teori tipe psikologis Jung (E/I, S/N, T/F, J/P), dengan butir yang ditulis untuk KenaliSiswa; bukan MBTI®.")] },
   { id: "akpd", grade: { level: "ok", text: "Tersedia untuk SD/MI, SMP/MTs, dan SMA/SMK/MA. Untuk SD, cocok untuk kelas IV-VI. Kelas I-III belum disarankan karena 60 butir sulit diisi sendiri; bila tetap dipakai, bacakan soal dan dampingi murid." }, name: "AKPD", title: "AKPD", ready: true, tone: "", who: "Guru BK", settings: "jenjang",
     short: "Analisis kebutuhan peserta didik di bidang pribadi, sosial, belajar, dan karier, untuk menyusun program BK.",
     long: "Analisis kebutuhan peserta didik di bidang pribadi, sosial, belajar, dan karier, untuk menyusun program BK.",
@@ -244,7 +244,7 @@ export const POSTS = [
 <p>Peta kelas hanya untuk guru yang berwenang. Jangan ditayangkan di depan kelas, dan jangan menyebut siapa memilih siapa kepada murid atau orang tua lain.</p>` },
   { slug: "membaca-sosiogram", icon: "sosiometri", title: "Cara membaca sosiogram lingkaran", date: "2026-11-03", minutes: 3,
     excerpt: "Panduan singkat membaca sosiogram berbentuk sasaran: arti posisi, bentuk simbol, tebal garis, dan pola yang perlu diperhatikan.",
-    body: `<p>Sosiogram di Examus berbentuk lingkaran berlapis seperti papan sasaran. Semakin sering seorang murid dipilih, semakin dekat ia ke tengah. Murid yang belum dipilih berada di lingkaran paling luar.</p>
+    body: `<p>Sosiogram di KenaliSiswa berbentuk lingkaran berlapis seperti papan sasaran. Semakin sering seorang murid dipilih, semakin dekat ia ke tengah. Murid yang belum dipilih berada di lingkaran paling luar.</p>
 <h2>Simbol dan garis</h2>
 <ul><li>Kotak bersudut bulat untuk laki-laki, lingkaran untuk perempuan.</li><li>Garis tebal tanpa panah berarti dua murid saling memilih.</li><li>Garis berpanah menunjukkan arah pilihan. Pilihan pertama digambar lebih tebal.</li><li>Simbol bergaris putus-putus berarti murid itu belum mengisi.</li></ul>
 <h2>Pola yang perlu diperhatikan</h2>

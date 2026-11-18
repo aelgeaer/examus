@@ -6,7 +6,7 @@ import { socioFlow } from "./socio-flow.js";
 import { scaleFlow } from "./scale-flow.js";
 import { INSTR } from "./instruments.js";
 
-const top = `<div class="fill-top narrow"><span class="lockup"><img src="assets/img/logo.svg" alt="" width="36" height="36"><span class="words"><span class="name">Examus</span><span class="by">by prepod</span></span></span></div>`;
+const top = `<div class="fill-top narrow"><span class="lockup"><img src="assets/img/logo.svg" alt="" width="36" height="36"><span class="words"><span class="name">KenaliSiswa</span><span class="by">by AL-YA'LU</span></span></span></div>`;
 const message = (title, text) => `<div class="fill">${top}<main class="fill-main narrow"><h1>${esc(title)}</h1><p class="page-sub">${esc(text)}</p></main></div>`;
 
 // Menyusun layar pertanyaan sesuai jenis asesmen.

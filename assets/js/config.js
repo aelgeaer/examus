@@ -1,4 +1,4 @@
-// Konfigurasi Examus. Isi dari Supabase > Project Settings > API (lihat README.md).
+// Konfigurasi KenaliSiswa. Isi dari Supabase > Project Settings > API (lihat README.md).
 // Kunci "anon public" memang aman berada di kode publik; yang menjaga data adalah Row Level Security.
 export const CONFIG = {
   SUPABASE_URL: "https://okpokhawqjdlqpmstwxl.supabase.co",
@@ -6,6 +6,6 @@ export const CONFIG = {
   // Domain email di balik layar untuk login dengan nama akun. Harus sama dengan
   // fungsi _account_domain() di supabase/schema.sql. Pengguna tidak pernah melihatnya.
   USERNAME_DOMAIN: "examus.local",
-  SITE_NAME: "Examus",
-  SITE_BY: "by prepod",
+  SITE_NAME: "KenaliSiswa",
+  SITE_BY: "by AL-YA'LU",
 };

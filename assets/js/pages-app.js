@@ -20,7 +20,7 @@ export function onboarding({ user }) {
   const html = `${header(user)}<main class="page"><div class="narrow" style="max-width:600px">
     <section id="ob1">
       <p class="muted">Langkah 1 dari 2</p>
-      <h1 class="page-title" style="margin-top:.3rem">Selamat datang di Examus</h1>
+      <h1 class="page-title" style="margin-top:.3rem">Selamat datang di KenaliSiswa</h1>
       <p class="page-sub">Isi data singkat ini. Nama dan sekolah Anda tampil di laporan yang dicetak.</p>
       <form id="ob-form" novalidate>
         <label class="field"><span>Nama lengkap</span><input type="text" name="name" value="${esc(user.name)}" autocomplete="name"><span class="hint">Boleh dengan gelar. Dipakai untuk sapaan dan tanda tangan laporan.</span></label>
@@ -35,7 +35,7 @@ export function onboarding({ user }) {
       <h1 class="page-title" style="margin-top:.3rem">Sebelum mulai</h1>
       <p class="page-sub">Data murid itu sensitif. Ini kesepakatan kita.</p>
       <div class="card sky stack" style="margin-top:1.4rem">
-        <p><b style="font-weight:500">Data murid milik sekolah.</b> Examus hanya menyimpan dan mengolahnya untuk membuat laporan Anda. Tidak dijual dan tidak dipakai untuk iklan.</p>
+        <p><b style="font-weight:500">Data murid milik sekolah.</b> KenaliSiswa hanya menyimpan dan mengolahnya untuk membuat laporan Anda. Tidak dijual dan tidak dipakai untuk iklan.</p>
         <p><b style="font-weight:500">Murid dan orang tua perlu tahu.</b> Jalankan asesmen dengan izin sekolah dan jelaskan tujuannya kepada murid serta orang tua.</p>
         <p><b style="font-weight:500">Hasil untuk dipahami, bukan untuk melabeli.</b> Laporan bukan diagnosis, bukan dasar hukuman, dan tidak menentukan nilai murid.</p>
         <p><b style="font-weight:500">Hasil bersifat rahasia.</b> Sosiogram dan laporan perorangan hanya untuk guru yang berwenang. Bagikan link sesi hanya ke murid kelas itu.</p>

@@ -63,8 +63,8 @@ export function minatReport(s, res) {
       <dt>Skor mentah</dt><dd>Jumlah nilai semua kegiatan satu bidang. ${newScale ? "Tiap bidang punya 8 kegiatan, nilainya sangat tidak suka 0 sampai sangat suka 4, jadi skornya 0 sampai 32." : "Sesi lama: tiap bidang punya 3 kegiatan, nilainya tidak tertarik 0 sampai tertarik 2, jadi skornya 0 sampai 6."} Persen pada grafik = skor mentah dibagi skor tertinggi yang mungkin.</dd>
       <dt>Kode minat (kode Holland)</dt><dd>Tiga huruf bidang dengan skor tertinggi, diurutkan dari yang paling tinggi. Contoh: SAE berarti Sosial paling tinggi, lalu Artistik, lalu Wirausaha. Satu atau dua huruf pertama paling bermakna; huruf ketiga paling lemah.</dd>
       <dt>Urutan setara</dt><dd>Dua bidang yang skornya selisih 12,5% rentang (4 poin) atau kurang. Perbedaan sekecil itu masih dalam batas kesalahan ukur, jadi urutannya boleh ditukar.</dd>
-      <dt>Profil datar (belum terbedakan)</dt><dd>Skor tertinggi dan terendah selisih kurang dari 25% rentang (kurang dari 8 poin), sehingga keenam bidang hampir sama tinggi. Penyebabnya bisa murid memang berminat luas, menjawab "suka" untuk hampir semua kegiatan, atau belum mengenal pilihan. Batas 25% adalah patokan Examus, bukan norma baku.</dd>
-      <dt>Minat rendah</dt><dd>Skor tertinggi di bawah 50% rentang (di bawah 16 poin), artinya tidak ada bidang yang rata-rata dinilai "ragu-ragu" atau lebih. Bisa berarti murid belum banyak pengalaman, kurang serius mengisi, atau sedang ada masalah lain. Batas 50% adalah patokan Examus.</dd>
+      <dt>Profil datar (belum terbedakan)</dt><dd>Skor tertinggi dan terendah selisih kurang dari 25% rentang (kurang dari 8 poin), sehingga keenam bidang hampir sama tinggi. Penyebabnya bisa murid memang berminat luas, menjawab "suka" untuk hampir semua kegiatan, atau belum mengenal pilihan. Batas 25% adalah patokan KenaliSiswa, bukan norma baku.</dd>
+      <dt>Minat rendah</dt><dd>Skor tertinggi di bawah 50% rentang (di bawah 16 poin), artinya tidak ada bidang yang rata-rata dinilai "ragu-ragu" atau lebih. Bisa berarti murid belum banyak pengalaman, kurang serius mengisi, atau sedang ada masalah lain. Batas 50% adalah patokan KenaliSiswa.</dd>
       <dt>Kode sementara (*)</dt><dd>Kode tetap dihitung dari skor tertinggi, tetapi karena profilnya datar atau rendah, urutannya kurang kokoh. Pakai sebagai bahan wawancara, jangan sebagai kesimpulan. Jawaban yang semuanya sama tidak diberi kode sama sekali.</dd>
       <dt>Perlu diajak bicara</dt><dd>Murid dengan profil datar, minat rendah, atau jawaban semuanya sama. Ini penanda untuk ditemui secara pribadi, bukan penilaian tentang murid.</dd>
       <dt>Rata-rata kelas</dt><dd>Rata-rata skor mentah semua murid yang sudah mengisi, per bidang. Hanya membantu merancang bimbingan klasikal; jangan dipakai untuk menilai murid perorangan.</dd>
@@ -76,7 +76,7 @@ export function minatReport(s, res) {
       "Pakai hasil ini sebagai bahan percakapan saat memilih mapel pilihan, jurusan SMK, atau jurusan kuliah, bersama nilai rapor dan keinginan murid.",
       "Ulangi angket 6 sampai 12 bulan lagi dan bandingkan hasilnya bersama murid.",
     ])}
-    ${caveat("Hasil ini menunjukkan minat, bukan bakat atau kemampuan, dan bukan keputusan akhir. Minat remaja masih berkembang; untuk murid SMP cukup perhatikan satu atau dua huruf pertama dan pakai untuk eksplorasi. Gunakan sebagai bahan percakapan bersama murid dan orang tua, berdampingan dengan prestasi belajar, bakat, nilai-nilai keluarga, dan kesempatan yang ada. Semua pekerjaan bisa dijalani laki-laki maupun perempuan. Angket ini disusun Examus berdasarkan teori Holland dan belum dinormakan pada murid Indonesia, jadi skornya dibaca relatif terhadap diri murid sendiri.")}
+    ${caveat("Hasil ini menunjukkan minat, bukan bakat atau kemampuan, dan bukan keputusan akhir. Minat remaja masih berkembang; untuk murid SMP cukup perhatikan satu atau dua huruf pertama dan pakai untuk eksplorasi. Gunakan sebagai bahan percakapan bersama murid dan orang tua, berdampingan dengan prestasi belajar, bakat, nilai-nilai keluarga, dan kesempatan yang ada. Semua pekerjaan bisa dijalani laki-laki maupun perempuan. Angket ini disusun KenaliSiswa berdasarkan teori Holland dan belum dinormakan pada murid Indonesia, jadi skornya dibaca relatif terhadap diri murid sendiri.")}
     <p class="no-print" style="margin-top:1rem"><a class="btn" href="#/mulai/gaya-belajar${s.classId ? "?kelas=" + s.classId : ""}">Kenali cara belajar kelas ini → Gaya Belajar</a></p>
     <dialog class="sheet" id="mk-card"></dialog></div>`;
   return {
@@ -198,9 +198,9 @@ export function emosiReport(s, res) {
       <dt>Nomor 9</dt><dd>Pertanyaan tentang pikiran ingin mati atau menyakiti diri. Jawaban apa pun selain "tidak pernah" ditindaklanjuti pada hari yang sama, berapa pun skor totalnya.</dd>
       <dt>Gejala dan gejala inti</dt><dd>Sebuah gejala dihitung bila dijawab "lebih dari seminggu" atau lebih (nomor 9 dihitung bila ada sama sekali). Gejala inti adalah nomor 1 (kurang tertarik atau senang) dan nomor 2 (sedih, murung, putus asa).</dd>
       <dt>Pola gejala (mayor / lain)</dt><dd>Indikasi dari algoritma diagnostik PHQ-9. Mayor: lima gejala atau lebih, termasuk gejala inti. Lain: dua sampai empat gejala, termasuk gejala inti. Ini petunjuk bagi psikolog untuk wawancara klinis, bukan diagnosis.</dd>
-      <dt>Fungsi (dampak)</dt><dd>Jawaban murid atas seberapa sulit gejala itu membuatnya belajar, mengurus urusan di rumah, atau bergaul. "Agak sulit" atau lebih berat memperkuat dugaan adanya gangguan fungsi. Di Examus, "sangat sulit" atau lebih menaikkan prioritas satu tingkat; ini kebijakan Examus, bukan bagian baku PHQ-9.</dd>
+      <dt>Fungsi (dampak)</dt><dd>Jawaban murid atas seberapa sulit gejala itu membuatnya belajar, mengurus urusan di rumah, atau bergaul. "Agak sulit" atau lebih berat memperkuat dugaan adanya gangguan fungsi. Di KenaliSiswa, "sangat sulit" atau lebih menaikkan prioritas satu tingkat; ini kebijakan KenaliSiswa, bukan bagian baku PHQ-9.</dd>
       <dt>Prioritas</dt><dd><b>Hari ini</b>: nomor 9 dijawab, atau skor 20 ke atas. <b>Minggu ini</b>: skor 15-19, atau skor 10 ke atas dengan fungsi sangat terganggu. <b>Pantau</b>: skor 10-14, atau 5-9 dengan fungsi sangat terganggu, atau pola mayor. Prioritas adalah urutan menemui murid, bukan tingkat diagnosis.</dd>
-      <dt>Perubahan bermakna</dt><dd>Bila skrining diulang, perubahan skor 5 poin atau lebih dianggap bermakna secara klinis (Löwe dkk., 2004). Examus belum membandingkan antar sesi, jadi catat skornya sendiri.</dd>
+      <dt>Perubahan bermakna</dt><dd>Bila skrining diulang, perubahan skor 5 poin atau lebih dianggap bermakna secara klinis (Löwe dkk., 2004). KenaliSiswa belum membandingkan antar sesi, jadi catat skornya sendiri.</dd>
     </dl>
 
     ${tips("Protokol tindak lanjut", [
@@ -211,7 +211,7 @@ export function emosiReport(s, res) {
       "Catat setiap tindak lanjut beserta tanggalnya. Simpan hasil secara rahasia dan bagikan hanya kepada pihak yang perlu tahu.",
       "Jangan menyebut kata \"depresi\" atau menunjukkan skor kepada murid; hasil ini skrining, bukan diagnosis.",
     ])}
-    ${caveat("PHQ-9 dan PHQ-8 adalah alat skrining (Kroenke, Spitzer & Williams), bukan diagnosis. Diagnosis dan keputusan tindak lanjut ada pada psikolog atau tenaga kesehatan. Kalimat di Examus berbahasa remaja dan belum divalidasi secara khusus untuk murid Indonesia; pakai versi Indonesia yang tervalidasi bila tersedia. Di populasi sekolah, banyak murid dengan skor tinggi ternyata tidak memenuhi kriteria gangguan setelah diwawancara, jadi hasil perlu dikonfirmasi. Hasil ini data kesehatan yang sensitif: simpan dan bicarakan secara rahasia.")}`;
+    ${caveat("PHQ-9 dan PHQ-8 adalah alat skrining (Kroenke, Spitzer & Williams), bukan diagnosis. Diagnosis dan keputusan tindak lanjut ada pada psikolog atau tenaga kesehatan. Kalimat di KenaliSiswa berbahasa remaja dan belum divalidasi secara khusus untuk murid Indonesia; pakai versi Indonesia yang tervalidasi bila tersedia. Di populasi sekolah, banyak murid dengan skor tinggi ternyata tidak memenuhi kriteria gangguan setelah diwawancara, jadi hasil perlu dikonfirmasi. Hasil ini data kesehatan yang sensitif: simpan dan bicarakan secara rahasia.")}`;
   return { body, csv: () => [["No", "Nama", "L/P", ...items.map((_, i) => `B${i + 1}`), "Skor", "Tingkat", "Jumlah gejala", "Gejala inti", "Pola", "Dampak (0-3)", "Prioritas"], ...rows.map((r) => (r.filled ? [r.no, r.name, r.g, ...items.map((_, i) => r.a[i]), r.p.total, r.p.band, r.p.count, r.p.core ? "ya" : "tidak", r.p.pattern, r.p.impact, r.p.priority] : [r.no, r.name, r.g, ...items.map(() => ""), "", "Belum mengisi"]))] };
 }
 
@@ -242,7 +242,7 @@ export function kepribadianReport(s, res) {
     <dl class="gloss">
       <dt>Empat pasangan (E/I, S/N, T/F, J/P)</dt><dd>Menurut teori tipe psikologis Jung: <b>E/I</b> sumber energi (bersama orang atau waktu sendiri), <b>S/N</b> cara menangkap informasi (fakta nyata atau ide dan kemungkinan), <b>T/F</b> cara mengambil keputusan (logika atau nilai dan perasaan), <b>J/P</b> cara menata kegiatan (terencana atau fleksibel). Tiap pasangan dinilai dari 11 situasi.</dd>
       <dt>Tipe (empat huruf)</dt><dd>Gabungan huruf yang dipilih paling banyak di tiap pasangan, misalnya INFP. Ada 16 kemungkinan. Tipe menggambarkan kecenderungan, bukan kemampuan.</dd>
-      <dt>Kekuatan preferensi: tipis, sedang, jelas</dt><dd>Mengikuti jumlah pilihan terbanyak dari 11: 6-7 tipis, 8-9 sedang, 10-11 jelas. Tipis berarti murid hampir seimbang di kedua sisi, jadi hurufnya kurang kokoh. Batas ini patokan Examus, bukan norma baku.</dd>
+      <dt>Kekuatan preferensi: tipis, sedang, jelas</dt><dd>Mengikuti jumlah pilihan terbanyak dari 11: 6-7 tipis, 8-9 sedang, 10-11 jelas. Tipis berarti murid hampir seimbang di kedua sisi, jadi hurufnya kurang kokoh. Batas ini patokan KenaliSiswa, bukan norma baku.</dd>
       <dt>Luwes (tipe sementara, *)</dt><dd>Murid dengan tiga pasangan atau lebih yang tipis. Hurufnya tetap dihitung tetapi kurang bermakna; bisa jadi ia menyesuaikan diri dengan keadaan atau masih mengenali dirinya. Baca pasangan satu per satu, jangan sebagai tipe.</dd>
       <dt>Sebaran tiap pasangan</dt><dd>Jumlah murid yang condong ke tiap sisi. Gambaran kelas, tidak untuk menilai murid perorangan.</dd>
     </dl>
@@ -252,7 +252,7 @@ export function kepribadianReport(s, res) {
       "Campur tipe yang berbeda saat menyusun kelompok supaya saling melengkapi.",
       "Pakai hasil ini untuk mengenal diri dan memvariasikan cara mengajar, bukan untuk melabeli atau memilih murid.",
     ])}
-    ${caveat("Butir ditulis untuk Examus berdasarkan teori tipe psikologis Jung. Ini bukan MBTI® dan belum divalidasi secara psikometrik; batas kekuatan preferensi adalah patokan Examus. Tipe menggambarkan kecenderungan, bukan kemampuan, dan tidak boleh dipakai untuk menyeleksi atau melabeli murid.")}`;
+    ${caveat("Butir ditulis untuk KenaliSiswa berdasarkan teori tipe psikologis Jung. Ini bukan MBTI® dan belum divalidasi secara psikometrik; batas kekuatan preferensi adalah patokan KenaliSiswa. Tipe menggambarkan kecenderungan, bukan kemampuan, dan tidak boleh dipakai untuk menyeleksi atau melabeli murid.")}`;
   return { body, csv: () => [["No", "Nama", "L/P", "Tipe", "Luwes", "E", "I", "S", "N", "T", "F", "J", "P", "Kekuatan E/I", "Kekuatan S/N", "Kekuatan T/F", "Kekuatan J/P"], ...rows.map((r) => (r.filled ? [r.no, r.name, r.g, r.p.type, r.p.flexible ? "ya" : "tidak", ..."EISNTFJP".split("").map((l) => r.p.c[l] || 0), ...r.p.axes.map((x) => x.strength)] : [r.no, r.name, r.g, "Belum mengisi"]))] };
 }
 
@@ -287,12 +287,12 @@ export function akpdReport(s, res) {
       <dt>Bidang layanan BK</dt><dd>Empat bidang: pribadi (mengenal dan mengelola diri), sosial (hubungan dengan orang lain), belajar, dan karier. Tiap bidang berisi ${items.length / 4} kebutuhan.</dd>
       <dt>Murid yang butuh bantuan</dt><dd>Murid yang menjawab "butuh bantuan" atau "sangat butuh bantuan" pada sebuah butir. "Sedikit butuh bantuan" tidak dihitung.</dd>
       <dt>Persen kebutuhan</dt><dd>Murid yang butuh bantuan dibagi murid yang sudah mengisi, untuk satu butir.</dd>
-      <dt>Bimbingan klasikal dan kelompok</dt><dd>Butir yang dibutuhkan 50% murid atau lebih menjadi topik bimbingan klasikal (satu kelas). Butir yang dibutuhkan 25% sampai kurang dari 50% menjadi topik bimbingan kelompok. Butir di bawah itu ditangani lewat layanan individual bila perlu. Batas ini patokan Examus.</dd>
+      <dt>Bimbingan klasikal dan kelompok</dt><dd>Butir yang dibutuhkan 50% murid atau lebih menjadi topik bimbingan klasikal (satu kelas). Butir yang dibutuhkan 25% sampai kurang dari 50% menjadi topik bimbingan kelompok. Butir di bawah itu ditangani lewat layanan individual bila perlu. Batas ini patokan KenaliSiswa.</dd>
       <dt>Kebutuhan kelas per bidang</dt><dd>Rata-rata persen kebutuhan semua butir dalam satu bidang. Dipakai untuk melihat bidang mana yang paling ramai dibutuhkan di kelas.</dd>
       <dt>Skor bidang murid (%)</dt><dd>Jumlah nilai butir sebuah bidang dibagi nilai tertinggi yang mungkin (tiap butir 0 sampai 3). 100% berarti semua butir bidang itu dijawab "sangat butuh bantuan".</dd>
       <dt>Murid yang perlu diajak bicara lebih dulu</dt><dd>Murid yang jumlah nilainya mencapai separuh nilai tertinggi atau lebih. Ini urutan menemui murid, bukan penilaian tentang murid.</dd>
     </dl>
-    ${caveat("Butir AKPD ini ditulis untuk Examus (" + (items.length / 4) + " kebutuhan per bidang layanan BK) dan bisa dipakai sebagai dasar menyusun program BK. Batas 50% (klasikal) dan 25% (kelompok) adalah patokan Examus, bukan norma baku. Cocokkan dengan pengamatan dan data sekolah lain.")}`;
+    ${caveat("Butir AKPD ini ditulis untuk KenaliSiswa (" + (items.length / 4) + " kebutuhan per bidang layanan BK) dan bisa dipakai sebagai dasar menyusun program BK. Batas 50% (klasikal) dan 25% (kelompok) adalah patokan KenaliSiswa, bukan norma baku. Cocokkan dengan pengamatan dan data sekolah lain.")}`;
   return { body, csv: () => [["No", "Kebutuhan", "Bidang", "Murid", "Persen"], ...need.map((x) => [x.i + 1, x.text, AKPD_BIDANG[x.k], x.n, x.p]), [], ["No", "Nama", "L/P", ...KEYS.map((k) => AKPD_BIDANG[k] + " (%)")], ...rows.map((r) => (r.filled ? [r.no, r.name, r.g, ...KEYS.map((k) => r.p.pct[k])] : [r.no, r.name, r.g]))] };
 }
 
@@ -329,6 +329,6 @@ export function amanReportOld(s, res) {
     <details class="card" style="margin-top:1rem"><summary>Panduan wawancara singkat</summary><ul class="tips" style="margin-top:.6rem">
       <li>Mulai dengan rasa aman: "Aku ingin memastikan kamu baik-baik saja di sekolah."</li><li>Tanyakan apa yang terjadi, di mana, kapan, dan siapa saja yang terlibat atau melihat.</li>
       <li>Jangan menyalahkan dan jangan menjanjikan kerahasiaan penuh bila ada bahaya; jelaskan siapa yang perlu tahu.</li><li>Sepakati langkah berikutnya dan kapan bertemu lagi.</li></ul></details>
-    ${caveat("Hasil ini untuk melindungi dan membantu, bukan menghukum. Nama murid tidak boleh disampaikan kepada murid lain. Butir ditulis untuk Examus dengan empat aspek (mengalami, melakukan, menyaksikan, rasa aman) dan belum divalidasi.")}`;
+    ${caveat("Hasil ini untuk melindungi dan membantu, bukan menghukum. Nama murid tidak boleh disampaikan kepada murid lain. Butir ditulis untuk KenaliSiswa dengan empat aspek (mengalami, melakukan, menyaksikan, rasa aman) dan belum divalidasi.")}`;
   return { body, csv: () => [["No", "Nama", "L/P", "Mengalami", "Melakukan", "Membela", "Rasa aman", "Bentuk"], ...rows.map((r) => (r.filled ? [r.no, r.name, r.g, r.p.victim, r.p.doer, r.p.defender ? "ya" : "", r.p.safe.toFixed(1).replace(".", ","), r.p.forms.join("; ")] : [r.no, r.name, r.g, "Belum mengisi"]))] };
 }

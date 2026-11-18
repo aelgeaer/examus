@@ -14,27 +14,27 @@ export function header(user, active = "") {
       <div class="menu" role="menu"><a role="menuitem" href="#/akun"${on("akun")}>Pengaturan akun</a><button type="button" role="menuitem" data-logout>Keluar</button></div></details>` : "";
   const nav = links + menu;
   return `<header class="site-header wrap">
-    <a class="lockup" href="#/" aria-label="Examus by prepod, beranda"><img src="assets/img/logo.svg" alt="" width="40" height="40"><span class="words"><span class="name">Examus</span><span class="by">by prepod</span></span></a>
+    <a class="lockup" href="#/" aria-label="KenaliSiswa by AL-YA'LU, beranda"><img src="assets/img/logo.svg" alt="" width="40" height="40"><span class="words"><span class="name">KenaliSiswa</span><span class="by">by AL-YA'LU</span></span></a>
     <nav aria-label="Utama">${nav}</nav>
   </header>`;
 }
 
 export function footer() {
   return `<footer class="site-footer"><div class="wrap">
-    <a class="lockup" href="#/"><img src="assets/img/logo.svg" alt="" width="40" height="40"><span class="words"><span class="name">Examus</span><span class="by">by prepod</span></span></a>
+    <a class="lockup" href="#/"><img src="assets/img/logo.svg" alt="" width="40" height="40"><span class="words"><span class="name">KenaliSiswa</span><span class="by">by AL-YA'LU</span></span></a>
     <nav class="links" aria-label="Tautan">
       <a href="#/">Beranda</a><a href="#/blog">Blog</a><a href="#/masuk">Masuk</a><a href="#/syarat">Syarat penggunaan</a><a href="#/privasi">Kebijakan privasi</a>
     </nav>
-    <div class="row"><span>Asesmen psikologi untuk sekolah</span><span>© 2026 prepod</span></div>
+    <div class="row"><span>Asesmen psikologi untuk sekolah</span><span>© 2026 AL-YA'LU</span></div>
   </div></footer>`;
 }
 
 /* ---------------- Beranda ---------------- */
 const FAQ = [
-  ["Untuk siapa Examus?", "Untuk guru BK, psikolog sekolah, wali kelas, dan guru mata pelajaran dari SD sampai SMA/SMK yang ingin mengenali muridnya sebelum merencanakan layanan atau pembelajaran."],
+  ["Untuk siapa KenaliSiswa?", "Untuk guru BK, psikolog sekolah, wali kelas, dan guru mata pelajaran dari SD sampai SMA/SMK yang ingin mengenali muridnya sebelum merencanakan layanan atau pembelajaran."],
   ["Apakah murid perlu membuat akun?", "Tidak. Anda membagikan link sesi, misalnya lewat grup WhatsApp kelas. Murid membuka link, memilih namanya dari daftar kelas, lalu menjawab dari HP. Satu nama hanya bisa mengisi satu kali, dan tidak ada aplikasi yang perlu dipasang."],
   ["Siapa yang bisa melihat hasilnya?", "Hanya guru yang membuat sesi (dan admin sekolahnya). Murid tidak melihat jawaban teman maupun hasil kelas, dan data tiap sekolah terpisah dari sekolah lain."],
-  ["Apakah hasilnya sebuah diagnosis?", "Bukan. Examus adalah alat pemetaan dan skrining awal. Hasilnya membantu pertimbangan profesional Anda dan tidak menggantikan pemeriksaan klinis oleh psikolog."],
+  ["Apakah hasilnya sebuah diagnosis?", "Bukan. KenaliSiswa adalah alat pemetaan dan skrining awal. Hasilnya membantu pertimbangan profesional Anda dan tidak menggantikan pemeriksaan klinis oleh psikolog."],
   ["Seperti apa bentuk laporannya?", "Ringkasan kelas, sosiogram, tabel per murid, dan saran tindak lanjut. Laporan bisa dicetak ke PDF dengan kop sekolah, diunduh sebagai CSV untuk Excel, atau disimpan sebagai gambar."],
   ["Bagaimana cara mulai?", "Daftar dengan nama lengkap dan sekolah Anda (atau minta admin sekolah membuatkan akun). Tempel daftar nama murid dari Excel atau WhatsApp, pilih asesmen, lalu bagikan linknya ke murid. Anda juga bisa mencoba dulu dengan kelas contoh yang sudah berisi jawaban."],
 ];
@@ -47,7 +47,7 @@ export function landing({ user }) {
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1>Asesmen psikologi kelas, selesai dalam satu jam pelajaran.</h1>
-        <p class="lead">Examus membantu guru BK dan psikolog sekolah menjalankan sosiometri, angket gaya belajar, minat karier, dan kebutuhan siswa. Murid cukup membuka link dari Anda dan mengisi dari HP, tanpa akun. Anda menerima peta kelas dan rekap yang siap dicetak.</p>
+        <p class="lead">KenaliSiswa membantu guru BK dan psikolog sekolah menjalankan sosiometri, angket gaya belajar, minat karier, dan kebutuhan siswa. Murid cukup membuka link dari Anda dan mengisi dari HP, tanpa akun. Anda menerima peta kelas dan rekap yang siap dicetak.</p>
         <div class="actions"><a class="btn primary" href="${cta}">Buat sesi pertama</a><button class="btn white" data-scroll="cara">Lihat cara kerjanya</button></div>
         <p class="for">Untuk guru BK, psikolog sekolah, dan wali kelas.</p>
       </div>
@@ -67,7 +67,7 @@ export function landing({ user }) {
   </div>
 
   <section class="section statement"><div class="wrap">
-    <p>Mengenal tiga puluh murid satu per satu butuh waktu berbulan-bulan. Examus memberi gambaran awalnya dalam sehari, tanpa kertas dan tanpa rekap manual.</p>
+    <p>Mengenal tiga puluh murid satu per satu butuh waktu berbulan-bulan. KenaliSiswa memberi gambaran awalnya dalam sehari, tanpa kertas dan tanpa rekap manual.</p>
   </div></section>
 
   <section class="section steps" id="cara" aria-labelledby="cara-h"><div class="wrap">
@@ -163,14 +163,14 @@ export function post({ user, params }) {
 /* ---------------- Syarat & privasi ---------------- */
 const LEGAL = {
   syarat: { title: "Syarat penggunaan", body: `
-    <p>Dengan memakai Examus, Anda menyetujui hal-hal berikut.</p>
-    <h2>Pemakaian</h2><ul><li>Examus dipakai oleh pendidik dan tenaga profesional sekolah untuk keperluan layanan bimbingan dan pembelajaran.</li><li>Anda memakai Examus dengan izin sekolah dan memberi tahu murid serta orang tua tentang tujuan asesmen, sesuai aturan sekolah Anda.</li><li>Nama akun dan kata sandi hanya dipakai oleh pemiliknya dan tidak dibagikan kepada orang lain.</li><li>Link sesi hanya dibagikan kepada murid di kelas yang bersangkutan.</li></ul>
-    <h2>Hasil asesmen</h2><ul><li>Hasil Examus adalah bahan pertimbangan, bukan diagnosis, bukan dasar hukuman, dan tidak menentukan nilai atau masa depan murid.</li><li>Laporan perorangan dan sosiogram bersifat rahasia dan hanya untuk guru yang berwenang.</li></ul>
+    <p>Dengan memakai KenaliSiswa, Anda menyetujui hal-hal berikut.</p>
+    <h2>Pemakaian</h2><ul><li>KenaliSiswa dipakai oleh pendidik dan tenaga profesional sekolah untuk keperluan layanan bimbingan dan pembelajaran.</li><li>Anda memakai KenaliSiswa dengan izin sekolah dan memberi tahu murid serta orang tua tentang tujuan asesmen, sesuai aturan sekolah Anda.</li><li>Nama akun dan kata sandi hanya dipakai oleh pemiliknya dan tidak dibagikan kepada orang lain.</li><li>Link sesi hanya dibagikan kepada murid di kelas yang bersangkutan.</li></ul>
+    <h2>Hasil asesmen</h2><ul><li>Hasil KenaliSiswa adalah bahan pertimbangan, bukan diagnosis, bukan dasar hukuman, dan tidak menentukan nilai atau masa depan murid.</li><li>Laporan perorangan dan sosiogram bersifat rahasia dan hanya untuk guru yang berwenang.</li></ul>
     <h2>Tanggung jawab</h2><p>Guru bertanggung jawab atas keakuratan daftar kelas yang dimasukkan dan atas cara hasil asesmen digunakan di sekolah.</p>` },
   privasi: { title: "Kebijakan privasi", body: `
-    <p>Halaman ini menjelaskan data apa yang disimpan Examus dan untuk apa.</p>
+    <p>Halaman ini menjelaskan data apa yang disimpan KenaliSiswa dan untuk apa.</p>
     <h2>Data yang disimpan</h2><ul><li>Akun guru dan admin: nama akun, nama, sekolah, dan peran di sekolah. Murid tidak membuat akun.</li><li>Kata sandi disimpan terenkripsi. Bila akun dibuat oleh admin, kata sandi awalnya bisa dilihat admin sekolah sampai pemilik menggantinya.</li><li>Daftar kelas: nama murid dan jenis kelamin (L/P).</li><li>Jawaban murid atas angket yang Anda jalankan.</li></ul>
-    <p>Examus tidak meminta tanggal lahir, alamat, nomor telepon, atau foto murid.</p>
+    <p>KenaliSiswa tidak meminta tanggal lahir, alamat, nomor telepon, atau foto murid.</p>
     <h2>Pemakaian data</h2><ul><li>Data murid hanya dipakai untuk menyusun laporan bagi guru yang membuat sesi.</li><li>Data tidak dijual dan tidak dipakai untuk iklan.</li><li>Guru dapat menghapus kelas dan sesi miliknya kapan saja; jawaban di dalam sesi ikut terhapus bersama sesinya.</li></ul>
     <h2>Penyimpanan</h2><p>Data tersimpan di database dan dipisahkan per sekolah: akun sebuah sekolah tidak dapat membaca data sekolah lain. Daftar kelas hanya dapat dibaca guru yang memegangnya dan admin sekolah yang bersangkutan. Sesi dan jawaban hanya dapat dibaca guru pembuatnya dan admin sekolah tersebut. Orang yang membuka link sesi melihat nama kelas dan daftar nama murid di kelas itu supaya murid bisa memilih namanya, tetapi tidak bisa melihat jawaban siapa pun.</p>` },
 };
@@ -180,7 +180,7 @@ export function legal({ user, params }) {
 }
 
 export function notFound({ user }) {
-  return { title: "Halaman tidak ditemukan", html: `${header(user)}<main class="page"><div class="narrow"><h1 class="page-title">Halaman tidak ditemukan</h1><p class="page-sub">Alamat ini tidak ada di Examus.</p><p style="margin-top:1.4rem"><a class="btn primary" href="#/">Ke beranda</a></p></div></main>` };
+  return { title: "Halaman tidak ditemukan", html: `${header(user)}<main class="page"><div class="narrow"><h1 class="page-title">Halaman tidak ditemukan</h1><p class="page-sub">Alamat ini tidak ada di KenaliSiswa.</p><p style="margin-top:1.4rem"><a class="btn primary" href="#/">Ke beranda</a></p></div></main>` };
 }
 
 /* ---------------- Masuk ---------------- */
@@ -198,7 +198,7 @@ export function login({ user, query }) {
     </form>
     <p style="margin-top:1.2rem">Belum punya akun? <a href="#/daftar">Daftar sebagai guru</a></p>
     <p class="muted small" style="margin-top:.8rem">Lupa kata sandi? Hubungi admin sekolah Anda untuk mengaturnya ulang. Murid tidak perlu masuk: cukup buka link angket dari guru.</p>
-    <p class="muted small" style="margin-top:.8rem">Dengan masuk, Anda menyetujui <a href="#/syarat">Syarat penggunaan</a> dan <a href="#/privasi">Kebijakan privasi</a> Examus.</p>
+    <p class="muted small" style="margin-top:.8rem">Dengan masuk, Anda menyetujui <a href="#/syarat">Syarat penggunaan</a> dan <a href="#/privasi">Kebijakan privasi</a> KenaliSiswa.</p>
   </div></main>`;
   return {
     title: "Masuk",

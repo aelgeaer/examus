@@ -1,4 +1,4 @@
--- Skema database Examus untuk Supabase (multi sekolah, login dengan nama akun).
+-- Skema database KenaliSiswa untuk Supabase (multi sekolah, login dengan nama akun).
 -- Cara pakai: proyek Supabase BARU > SQL Editor > tempel seluruh isi file ini > Run.
 -- Setelah itu jalankan perintah "Membuat admin pertama" di bagian paling bawah.
 -- File ini juga aman dijalankan ULANG di proyek yang sudah berjalan: ia meningkatkan skema
