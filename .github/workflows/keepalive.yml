@@ -1,13 +1,15 @@
-# Ping harian ke Supabase supaya proyek gratis tidak dijeda karena tidak ada aktivitas (7 hari).
-# Memanggil fungsi publik public_schools (membaca tabel sekolah), jadi benar-benar menyentuh database.
+# Ping dua kali sehari ke Supabase supaya proyek gratis tidak dijeda karena tidak ada aktivitas (7 hari).
+# Memanggil fungsi publik keepalive_ping() (mencatat transaksi tulis ringan ke tabel _heartbeat, dibatasi
+# paling cepat 5 menit sekali) serta mengecek layanan Auth. Bila keepalive_ping belum dipasang di SQL Editor,
+# sementara fallback ke public_schools() dengan peringatan.
 # Kunci di bawah adalah kunci publik yang sama dengan assets/js/config.js, bukan rahasia.
 # Bila panggilan gagal, job ditandai gagal dan GitHub mengirim email pemberitahuan.
 name: Ping Supabase
 
 on:
   schedule:
-    - cron: "17 3 * * *"   # tiap hari 03.17 UTC (10.17 WIB)
-  workflow_dispatch:        # bisa dijalankan manual dari tab Actions
+    - cron: "17 3,15 * * *"   # 2x sehari: 03.17 & 15.17 UTC (10.17 & 22.17 WIB)
+  workflow_dispatch:          # bisa dijalankan manual dari tab Actions
 
 permissions: {}
 
@@ -15,18 +17,56 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    env:
+      URL: https://okpokhawqjdlqpmstwxl.supabase.co
+      KEY: sb_publishable_iwKS0K0-f75qd03NnBbPCg_JiB3JmF9
     steps:
-      - name: Panggil database
-        env:
-          URL: https://okpokhawqjdlqpmstwxl.supabase.co
-          KEY: sb_publishable_iwKS0K0-f75qd03NnBbPCg_JiB3JmF9
+      - name: Catat detak database
         run: |
+          rc=0
           code=$(curl -sS -o /tmp/out.json -w "%{http_code}" --retry 3 --retry-delay 10 --max-time 30 \
-            -X POST "$URL/rest/v1/rpc/public_schools" \
-            -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}')
-          echo "HTTP $code"
-          if [ "$code" != "200" ]; then
-            echo "::error::Supabase tidak menjawab dengan benar (HTTP $code). Proyek mungkin dijeda: buka dasbor Supabase lalu Restore project."
+            -X POST "$URL/rest/v1/rpc/keepalive_ping" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}') || rc=$?
+
+          if [ "$rc" -ne 0 ]; then
+            if [ "$rc" -eq 6 ]; then
+              echo "::error::Host Supabase tidak ditemukan (curl exit 6). Proyek kemungkinan dijeda: buka dasbor Supabase lalu klik Restore project."
+            else
+              echo "::error::Gagal menghubungi Supabase (curl exit $rc, HTTP ${code:-000})."
+            fi
             exit 1
           fi
-          echo "Database aktif."
+
+          if [ "$code" = "200" ]; then
+            echo "HTTP 200 — Database aktif (heartbeat: $(cat /tmp/out.json))."
+            exit 0
+          fi
+
+          if [ "$code" = "404" ]; then
+            echo "::warning::Fungsi keepalive_ping belum ada di database. Tempel & jalankan ulang supabase/schema.sql di SQL Editor Supabase agar ping mencatat transaksi tulis."
+            rc=0
+            code=$(curl -sS -o /tmp/out.json -w "%{http_code}" --retry 3 --retry-delay 10 --max-time 30 \
+              -X POST "$URL/rest/v1/rpc/public_schools" \
+              -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}') || rc=$?
+            echo "Fallback public_schools: curl exit $rc, HTTP ${code:-000}"
+            if [ "$rc" -eq 0 ] && [ "$code" = "200" ]; then
+              echo "Database aktif (mode baca sementara)."
+              exit 0
+            fi
+          fi
+
+          echo "::error::Supabase tidak menjawab dengan benar (HTTP ${code:-000}): $(head -c 300 /tmp/out.json 2>/dev/null || true)"
+          exit 1
+
+      - name: Cek layanan Auth
+        run: |
+          rc=0
+          code=$(curl -sS -o /tmp/auth.json -w "%{http_code}" --retry 3 --retry-delay 10 --max-time 30 \
+            "$URL/auth/v1/health" \
+            -H "apikey: $KEY") || rc=$?
+
+          if [ "$rc" -ne 0 ] || [ "$code" != "200" ]; then
+            echo "::error::Layanan Auth Supabase bermasalah (curl exit $rc, HTTP ${code:-000}): $(head -c 300 /tmp/auth.json 2>/dev/null || true)"
+            exit 1
+          fi
+          echo "HTTP 200 — Auth aktif."

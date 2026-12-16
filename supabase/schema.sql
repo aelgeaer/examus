@@ -127,6 +127,13 @@ create table if not exists public.questionnaires (
   created_at timestamptz not null default now()
 );
 
+-- Catatan detak jantung untuk menjaga proyek Supabase gratis tetap aktif (satu baris saja).
+-- Tidak bisa diakses langsung dari aplikasi; hanya diperbarui lewat fungsi keepalive_ping().
+create table if not exists public._heartbeat (
+  id int primary key check (id = 1),
+  beat_at timestamptz not null default now()
+);
+
 /* ------------------------------------------------------------------ */
 /* Fungsi bantu (dipakai oleh aturan akses)                            */
 /* ------------------------------------------------------------------ */
@@ -202,6 +209,7 @@ alter table public.credentials enable row level security;
 alter table public.sessions enable row level security;
 alter table public.responses enable row level security;
 alter table public.questionnaires enable row level security;
+alter table public._heartbeat enable row level security;
 
 drop policy if exists "sekolah: baca" on public.schools;
 create policy "sekolah: baca" on public.schools for select to authenticated using (public.can_see_school(id));
@@ -678,6 +686,18 @@ begin
   end;
 end $$;
 
+-- Ping terjadwal untuk mencatat transaksi tulis ringan (dibatasi paling cepat 5 menit sekali
+-- supaya tidak bisa disalahgunakan untuk membanjiri penulisan database).
+create or replace function public.keepalive_ping() returns timestamptz
+language plpgsql volatile security definer set search_path = public as $$
+declare ts timestamptz := now();
+begin
+  insert into public._heartbeat (id, beat_at) values (1, ts)
+  on conflict (id) do update set beat_at = excluded.beat_at
+  where public._heartbeat.beat_at < ts - interval '5 minutes';
+  return (select beat_at from public._heartbeat where id = 1);
+end $$;
+
 /* ------------------------------------------------------------------ */
 /* Hak menjalankan fungsi                                              */
 /* ------------------------------------------------------------------ */
@@ -691,10 +711,11 @@ grant execute on function
   public.create_session(uuid, text, jsonb, int, timestamptz), public.create_sample(text, jsonb, text, jsonb, jsonb),
   public.change_my_password(text, text)
 to authenticated;
--- Bisa dipanggil tanpa login: pendaftaran guru dan halaman isi angket murid.
+-- Bisa dipanggil tanpa login: pendaftaran guru, halaman isi angket murid, dan ping keepalive.
 grant execute on function
   public.public_schools(), public.register_teacher(text, text, text, uuid),
-  public.session_public(text), public.submit_response(text, int, jsonb)
+  public.session_public(text), public.submit_response(text, int, jsonb),
+  public.keepalive_ping()
 to anon, authenticated;
 
 /* ------------------------------------------------------------------ */
